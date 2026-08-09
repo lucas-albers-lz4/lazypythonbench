@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 import subprocess
-import sys
 from pathlib import Path
 from datetime import datetime
 import json
@@ -11,8 +10,6 @@ import argparse
 import platform
 import psutil
 import xml.etree.ElementTree as ET
-from dataclasses import dataclass
-from typing import List, Dict
 import time
 
 # Constants
@@ -658,7 +655,7 @@ def run_focused_comparison():
                 print(f"  • {issue}")
             print("\nPlease resolve these issues and try again.")
             print("(To bypass this check, use --disable-system-check)")
-            return
+            return None
         print("\n✓ System ready for benchmarking\n")
     
     test_results = []
@@ -733,6 +730,7 @@ def run_focused_comparison():
         print(f"\nMarkdown comparison report generated: {report_file}")
 
     print("\nComparison complete. Results are in the 'benchmark_results' directory.")
+    return None
 
 def parse_xml_test_results(xml_file):
     """Parse XML test results and extract test count information"""
